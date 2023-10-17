@@ -2,9 +2,28 @@
 
 I recommend installing pip by downloading the file "get-pip.py" and running it with `python get-pip.py` See instructions here: https://pip.pypa.io/en/stable/installation/#get-pip-py
 
-### I get a message like "'jupyter' is not recognized as an internal or external command" or "command not found: jupyter"
+### I installed Jupyter successfully with pip, but get the error "'jupyter' is not recognized as an internal or external command, operable program or batch file" or "command not found: jupyter"
 
-Try running jupyter with `python -m notebook` instead (on Macs, you may need to use "python3")
+This is a case of your OS not being able to "find" Jupyter after it's installed. 
+
+If you're using Windows, you might try following step 2 here: https://technolads.com/jupyter-is-not-recognized-as-an-internal-or-external-command/ You can find out where your Python installation is by using the command ```where python``` in the terminal. Make sure that you put the path up to the "/scripts" folder under your Python installation!
+
+If you're on a Mac, this is a recent problem that has occasionally occurred during installation. Try upgrading pip, uninstalling, and re-installing:
+
+```
+pip install --upgrade pip
+pip uninstall notebook
+pip install --upgrade notebook
+```
+
+For both operating systems: If all else fails, you may also be able to work around this error by bypassing the `jupyter` terminal command entirely and running: 
+
+```
+python -m notebook
+```
+
+If this does not work, you probably do not have Jupyter installed at all and should try installing with pip.
+
 
 ### When typing the command: "cd Documents/GitHub/python-essential-training..." I get a message like "No such file or directory" 
 
@@ -29,15 +48,6 @@ I have not personally seen this error, but one user had some success by upgradin
 ## You get a "SyntaxError: invalid syntax" or "NameError: name 'pip' is not defined"
 
 Exit the Python terminal. You should not be seeing `>>>` when you entering "pip install" commands -- they are not Python code! Make sure you are typing "pip install" directly in your Windows or Mac command terminal. 
-
-## You installed Jupyter successfully with pip, but get the error "'jupyter' is not recognized as an internal or external command, operable program or batch file"
-
-This may be a case of Windows not being able to "find" Jupyter after it's installed. Follow Step 2 here: https://technolads.com/jupyter-is-not-recognized-as-an-internal-or-external-command/ You can find out where your Python installation is by using the command ```where python``` in the terminal. Make sure that you put the path up to the "/scripts" folder under your Python installation!
-
-You may also be able to work around this error by bypassing the jupyter terminal command entirely and running: 
-```
-python -m notebook
-```
 
 ## "ERROR: Could not build wheels for psutil, which is required to install pyproject.toml-based projects"
 
